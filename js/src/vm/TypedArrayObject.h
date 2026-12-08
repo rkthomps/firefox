@@ -207,18 +207,24 @@ extern TypedArrayObject* NewUint8ArrayWithLength(
     JSContext* cx, int32_t len, gc::Heap heap = gc::Heap::Default);
 
 inline bool IsFixedLengthTypedArrayClass(const JSClass* clasp) {
-  return std::begin(TypedArrayObject::fixedLengthClasses) <= clasp &&
-         clasp < std::end(TypedArrayObject::fixedLengthClasses);
+  return uintptr_t(std::begin(TypedArrayObject::fixedLengthClasses)) <=
+             uintptr_t(clasp) &&
+         uintptr_t(clasp) <
+             uintptr_t(std::end(TypedArrayObject::fixedLengthClasses));
 }
 
 inline bool IsResizableTypedArrayClass(const JSClass* clasp) {
-  return std::begin(TypedArrayObject::resizableClasses) <= clasp &&
-         clasp < std::end(TypedArrayObject::resizableClasses);
+  return uintptr_t(std::begin(TypedArrayObject::resizableClasses)) <=
+             uintptr_t(clasp) &&
+         uintptr_t(clasp) <
+             uintptr_t(std::end(TypedArrayObject::resizableClasses));
 }
 
 inline bool IsImmutableTypedArrayClass(const JSClass* clasp) {
-  return std::begin(TypedArrayObject::immutableClasses) <= clasp &&
-         clasp < std::end(TypedArrayObject::immutableClasses);
+  return uintptr_t(std::begin(TypedArrayObject::immutableClasses)) <=
+             uintptr_t(clasp) &&
+         uintptr_t(clasp) <
+             uintptr_t(std::end(TypedArrayObject::immutableClasses));
 }
 
 inline bool IsTypedArrayClass(const JSClass* clasp) {
@@ -227,8 +233,10 @@ inline bool IsTypedArrayClass(const JSClass* clasp) {
                  std::end(TypedArrayObject::immutableClasses) ==
                      std::begin(TypedArrayObject::resizableClasses),
              "TypedArray classes are in contiguous memory");
-  return std::begin(TypedArrayObject::fixedLengthClasses) <= clasp &&
-         clasp < std::end(TypedArrayObject::resizableClasses);
+  return uintptr_t(std::begin(TypedArrayObject::fixedLengthClasses)) <=
+             uintptr_t(clasp) &&
+         uintptr_t(clasp) <
+             uintptr_t(std::end(TypedArrayObject::resizableClasses));
 }
 
 inline Scalar::Type GetTypedArrayClassType(const JSClass* clasp) {
